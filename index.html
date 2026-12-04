@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de Tempo de Contribuição | Vanessa Vaz Marschallinger</title>
+<meta name="description" content="Some seus períodos de contribuição no Brasil e no exterior e descubra a previsão da sua aposentadoria.">
+<meta name="theme-color" content="#1A6B6B">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora de aposentadoria — previsão gratuita">
+<meta property="og:description" content="Some seus períodos de trabalho no Brasil e no exterior e descubra a previsão da sua aposentadoria. Dra. Vanessa Vaz Marschallinger, Direito Previdenciário Internacional.">
+<meta property="og:locale" content="pt_BR">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231A6B6B'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='17' font-weight='700' text-anchor='middle' fill='%23B8962E'%3EV%3C/text%3E%3C/svg%3E">
+</head>
+<body style="margin:0;background:#F4F1EA">
+<div style="max-width:780px;margin:0 auto;padding:14px 18px 0;font-family:'Source Sans 3',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-size:14.5px">
+  <a href="https://www.vanessavazadv.com.br" style="color:#134F4F;text-decoration:none;font-weight:600">&larr; vanessavazadv.com.br</a>
+</div>
+
+<!-- ============ INÍCIO DA CALCULADORA — para colar no site, copie daqui até o FIM ============ -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+#vvm-calc{--teal:#1A6B6B;--teal-d:#134F4F;--teal-s:#E8F1EF;--gold:#B8962E;--gold-s:#F7F0DC;--gold-d:#6E5612;--ink:#1E2928;--mut:#5A6765;--line:#DAE2DF;--field:#C7D2CF;--err:#A3392A;
+  font-family:'Source Sans 3',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--ink);font-size:16px;line-height:1.5;
+  max-width:780px;margin:0 auto;padding:16px 12px 28px;-webkit-text-size-adjust:100%;text-align:left}
+#vvm-calc *,#vvm-calc *::before,#vvm-calc *::after{box-sizing:border-box}
+#vvm-calc h2,#vvm-calc h3,#vvm-calc h4,#vvm-calc h5,#vvm-calc p,#vvm-calc ul,#vvm-calc dl,#vvm-calc dd{margin:0;padding:0}
+#vvm-calc [hidden]{display:none!important}
+#vvm-calc .vc-serif{font-family:'Lora',Georgia,serif}
+
+/* Cabeçalho */
+#vvm-calc .vc-head{background:var(--teal);color:#fff;border-radius:16px;padding:28px 22px 26px}
+#vvm-calc .vc-eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#EAD9A2;font-weight:700}
+#vvm-calc .vc-head h2{font-family:'Lora',Georgia,serif;font-weight:600;font-size:clamp(25px,5.6vw,33px);line-height:1.18;color:#fff;margin-top:10px}
+#vvm-calc .vc-rule-gold{width:56px;height:3px;background:var(--gold);border-radius:2px;margin:14px 0}
+#vvm-calc .vc-lead{color:#D9E9E6;font-size:16.5px;max-width:58ch}
+
+/* Cartões do formulário */
+#vvm-calc .vc-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 18px;margin-top:14px}
+#vvm-calc .vc-card h3{font-family:'Lora',Georgia,serif;font-size:19px;font-weight:600;color:var(--teal-d);display:flex;align-items:center;gap:10px;margin-bottom:6px}
+#vvm-calc .vc-step{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--gold-s);color:var(--gold-d);font-family:'Source Sans 3',sans-serif;font-size:14px;font-weight:700;flex:none}
+#vvm-calc .vc-hint{font-size:14.5px;color:var(--mut);margin-bottom:14px}
+#vvm-calc .vc-grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:540px){#vvm-calc .vc-grid2{grid-template-columns:1fr}}
+#vvm-calc .vc-lbl{display:block;font-size:13.5px;font-weight:600;color:var(--mut);margin-bottom:5px}
+#vvm-calc input[type=text],#vvm-calc select{display:block;width:100%;height:46px;border:1px solid var(--field);border-radius:10px;padding:0 12px;font-family:inherit;font-size:16px;color:var(--ink);background:#fff;margin:0;-webkit-appearance:none;appearance:none;box-shadow:none}
+#vvm-calc select{padding-right:34px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%235A6765' stroke-width='1.8'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+#vvm-calc input[type=text]:disabled{background:#F3F6F5;color:var(--mut)}
+#vvm-calc input[type=text]:focus,#vvm-calc select:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(26,107,107,.16)}
+#vvm-calc .vc-bad{border-color:var(--err)!important;box-shadow:0 0 0 3px rgba(163,57,42,.12)!important}
+#vvm-calc .vc-seg{display:flex;border:1px solid var(--field);border-radius:10px;padding:3px;height:46px;background:#fff}
+#vvm-calc .vc-seg.vc-bad{border-color:var(--err)}
+#vvm-calc .vc-seg button{flex:1;border:0;background:transparent;border-radius:7px;font-family:inherit;font-size:16px;font-weight:600;color:var(--mut);cursor:pointer;margin:0}
+#vvm-calc .vc-seg button[aria-checked="true"]{background:var(--teal);color:#fff}
+
+/* Períodos */
+#vvm-calc .vc-period{border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:12px;padding:14px 14px 12px;margin-bottom:12px;background:#FBFCFC}
+#vvm-calc .vc-period.ext{border-left-color:var(--gold)}
+#vvm-calc .vc-period.na{border-left-color:#A7B1AF;background:#F8F9F9}
+#vvm-calc .vc-period-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px}
+#vvm-calc .vc-period-n{font-weight:700;font-size:14.5px;color:var(--teal-d)}
+#vvm-calc .vc-period.ext .vc-period-n{color:var(--gold-d)}
+#vvm-calc .vc-del{border:0;background:transparent;color:var(--mut);font-family:inherit;font-size:14px;cursor:pointer;padding:4px 8px;border-radius:6px;margin:0}
+#vvm-calc .vc-del:hover{color:var(--err);background:#F8ECEA}
+#vvm-calc .vc-desc{margin-bottom:10px}
+#vvm-calc .vc-row2{margin-top:10px}
+#vvm-calc .vc-check{display:flex;align-items:flex-start;gap:10px;font-size:15.5px;cursor:pointer;padding:6px 0;color:var(--ink);font-weight:400}
+#vvm-calc .vc-check input{width:20px;height:20px;accent-color:var(--teal);margin:2px 0 0;flex:none}
+#vvm-calc .vc-check.sm{font-size:14px;padding:7px 0 0;color:var(--mut)}
+#vvm-calc .vc-check.sm input{width:18px;height:18px}
+#vvm-calc .vc-pnote{font-size:13.5px;color:var(--mut);margin-top:10px}
+#vvm-calc .vc-help{font-size:13.5px;color:var(--mut);margin-top:6px}
+#vvm-calc .vc-add{display:block;width:100%;height:48px;border:1.5px dashed #9FBDB8;background:var(--teal-s);color:var(--teal-d);border-radius:12px;font-family:inherit;font-size:16px;font-weight:700;cursor:pointer;margin:0}
+#vvm-calc .vc-add:hover{background:#DDEBE8}
+
+/* Botões */
+#vvm-calc .vc-actions{display:flex;gap:10px;margin-top:16px}
+#vvm-calc .vc-btn{height:52px;padding:0 22px;border-radius:12px;font-family:inherit;font-weight:700;font-size:17px;cursor:pointer;border:0;margin:0}
+#vvm-calc .vc-btn-p{background:var(--teal);color:#fff;flex:1}
+#vvm-calc .vc-btn-p:hover{background:var(--teal-d)}
+#vvm-calc .vc-btn-g{background:#fff;color:var(--mut);border:1px solid var(--field);font-weight:600;font-size:15px}
+#vvm-calc .vc-privacy{font-size:13.5px;color:var(--mut);margin-top:12px;display:flex;gap:8px;align-items:flex-start}
+#vvm-calc .vc-privacy svg{flex:none;margin-top:2px}
+#vvm-calc .vc-errs{color:var(--err);font-size:14.5px;margin-top:12px;background:#FBF0EE;border-radius:10px;padding:10px 14px}
+#vvm-calc .vc-errs li{margin-left:18px}
+
+/* Resultado */
+#vvm-calc .vc-res{margin-top:18px;transition:opacity .2s}
+#vvm-calc .vc-res.stale{opacity:.45}
+#vvm-calc .vc-prev{background:#fff;border:1px solid var(--line);border-top:4px solid var(--teal);border-radius:16px;padding:26px 20px 20px;text-align:center}
+#vvm-calc .vc-kicker{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);font-weight:700}
+#vvm-calc .vc-date-big{font-family:'Lora',Georgia,serif;font-size:clamp(42px,12vw,60px);font-weight:600;color:var(--teal-d);line-height:1.05;margin-top:10px;letter-spacing:-.01em}
+#vvm-calc .vc-text-big{font-family:'Lora',Georgia,serif;font-size:clamp(26px,7vw,34px);font-weight:600;color:var(--teal-d);line-height:1.2;margin-top:10px}
+#vvm-calc .vc-est{display:inline-block;margin-top:12px;font-size:12.5px;font-weight:700;letter-spacing:.04em;color:var(--gold-d);background:var(--gold-s);border:1px solid #E5D39B;border-radius:99px;padding:3px 12px}
+#vvm-calc .vc-prev-sub{font-size:16.5px;color:var(--ink);margin-top:12px}
+#vvm-calc .vc-prev-sub b{color:var(--teal-d)}
+#vvm-calc .vc-prev-meta{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font-size:14.5px;color:var(--mut)}
+#vvm-calc .vc-prev-meta b{color:var(--ink)}
+#vvm-calc .vc-alert{margin-top:14px;background:var(--gold-s);border:1px solid #E7D7A4;border-radius:16px;padding:22px 18px 8px}
+#vvm-calc .vc-alert h4{font-family:'Lora',Georgia,serif;font-size:clamp(21px,5.4vw,25px);font-weight:600;color:#3A2F0B;line-height:1.25}
+#vvm-calc .vc-alert>p{font-size:15.5px;color:#4D4118;margin-top:8px}
+#vvm-calc .vc-list{list-style:none;margin:14px 0 0;padding:0}
+#vvm-calc .vc-list li{display:flex;gap:12px;padding:14px 0;border-top:1px solid rgba(110,86,18,.16);font-size:15px;color:#3F3A2C;line-height:1.45}
+#vvm-calc .vc-ic{flex:none;width:34px;height:34px;border-radius:50%;background:#fff;border:1px solid #E5D39B;display:flex;align-items:center;justify-content:center}
+#vvm-calc .vc-list li.me .vc-ic{background:var(--gold);border-color:var(--gold)}
+#vvm-calc .vc-list b{display:block;color:#2E270C;font-size:16px;margin-bottom:2px}
+#vvm-calc .vc-tag{display:inline-block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:#fff;background:var(--gold-d);border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:2px}
+#vvm-calc .vc-fine{font-size:12.5px;color:var(--mut);margin-top:14px;line-height:1.5;text-align:center}
+
+/* Chamada final */
+#vvm-calc .vc-cta{margin-top:18px;background:var(--teal);color:#fff;border-radius:16px;padding:24px 20px}
+#vvm-calc .vc-cta h4{font-family:'Lora',Georgia,serif;font-size:clamp(20px,5vw,24px);font-weight:600;line-height:1.25;color:#fff}
+#vvm-calc .vc-cta p{color:#D9E9E6;margin-top:8px;font-size:15.5px}
+#vvm-calc .vc-cta-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+#vvm-calc .vc-wa{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 22px;border-radius:12px;background:var(--gold);color:#1E1A0C;font-weight:700;font-size:16.5px;text-decoration:none;flex:1 1 240px}
+#vvm-calc .vc-wa:hover{background:#C9A63A}
+#vvm-calc .vc-sec{display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 18px;border-radius:12px;border:1px solid rgba(255,255,255,.45);color:#fff;font-weight:600;font-size:15.5px;text-decoration:none;background:transparent;cursor:pointer;font-family:inherit;flex:1 1 120px;margin:0}
+#vvm-calc .vc-sec:hover{background:rgba(255,255,255,.1)}
+#vvm-calc .vc-foot{text-align:center;font-size:12.5px;color:var(--mut);margin-top:18px;line-height:1.6}
+
+@media print{
+  #vvm-calc .vc-noprint,#vvm-calc .vc-cta-btns{display:none!important}
+  #vvm-calc .vc-res.stale{opacity:1}
+  #vvm-calc .vc-head,#vvm-calc .vc-cta{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #vvm-calc .vc-prev,#vvm-calc .vc-alert{break-inside:avoid}
+}
+</style>
+
+<div id="vvm-calc">
+  <header class="vc-head">
+    <p class="vc-eyebrow">Ferramenta gratuita · Previdência</p>
+    <h2>Calculadora de tempo de contribuição</h2>
+    <div class="vc-rule-gold"></div>
+    <p class="vc-lead">Some seus períodos de trabalho no Brasil e no exterior e descubra a previsão da sua aposentadoria.</p>
+  </header>
+
+  <section class="vc-card">
+    <h3><span class="vc-step">1</span>Seus dados</h3>
+    <p class="vc-hint">As regras do INSS são diferentes para mulheres e homens.</p>
+    <div class="vc-grid2">
+      <div>
+        <span class="vc-lbl" id="vc-sexo-lbl">Sexo</span>
+        <div class="vc-seg" id="vc-sexo" role="radiogroup" aria-labelledby="vc-sexo-lbl">
+          <button type="button" role="radio" aria-checked="false" data-sexo="F">Mulher</button>
+          <button type="button" role="radio" aria-checked="false" data-sexo="M">Homem</button>
+        </div>
+      </div>
+      <div>
+        <label class="vc-lbl" for="vc-nasc">Data de nascimento</label>
+        <input type="text" id="vc-nasc" class="vc-date" inputmode="numeric" placeholder="dd/mm/aaaa" maxlength="10" autocomplete="bday">
+      </div>
+    </div>
+  </section>
+
+  <section class="vc-card">
+    <h3><span class="vc-step">2</span>Períodos de contribuição</h3>
+    <p class="vc-hint">Inclua cada emprego com carteira assinada, períodos como autônomo, MEI ou facultativo e o trabalho no exterior. Períodos ao mesmo tempo são contados uma vez só.</p>
+    <div id="vc-periods"></div>
+    <button type="button" class="vc-add vc-noprint" id="vc-add">+ Adicionar período</button>
+  </section>
+
+  <section class="vc-card vc-noprint">
+    <h3><span class="vc-step">3</span>Simulação</h3>
+    <label class="vc-check"><input type="checkbox" id="vc-proj" checked> <span>Simular que continuo contribuindo a partir de hoje</span></label>
+    <label class="vc-check" id="vc-ext-wrap"><input type="checkbox" id="vc-ext" checked> <span>Somar o tempo no exterior (países com acordo) para cumprir os requisitos</span></label>
+    <div class="vc-actions">
+      <button type="button" class="vc-btn vc-btn-p" id="vc-calc">Calcular</button>
+      <button type="button" class="vc-btn vc-btn-g" id="vc-clear">Limpar</button>
+    </div>
+    <div class="vc-errs" id="vc-errs" hidden></div>
+    <p class="vc-privacy"><svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><rect x="1" y="7" width="12" height="8" rx="2" fill="none" stroke="#5A6765" stroke-width="1.5"/><path d="M4 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="#5A6765" stroke-width="1.5"/></svg><span>O cálculo é feito no seu próprio aparelho. Nenhum dado é enviado ao escritório.</span></p>
+  </section>
+
+  <section class="vc-res" id="vc-res" aria-live="polite" hidden></section>
+
+  <footer class="vc-foot">
+    Vanessa Vaz Marschallinger · Advocacia Previdenciária<br>
+    Direito Previdenciário Internacional · OAB/RJ 264.772
+  </footer>
+</div>
+
+<script>
+/* ===== MOTOR DE CÁLCULO (EC 103/2019) ===== */
+/*ENGINE-START*/
+var VVMCalcEngine = (function () {
+  var MS = 864e5;
+  function dn(y, m, d) { return Math.round(Date.UTC(y, m - 1, d) / MS); }
+  function ymd(n) { var t = new Date(n * MS); return { y: t.getUTCFullYear(), m: t.getUTCMonth() + 1, d: t.getUTCDate() }; }
+  function dim(y, m) { return new Date(Date.UTC(y, m, 0)).getUTCDate(); }
+  // Diferença de calendário de a até b (b exclusivo): meses completos + dias restantes
+  function diffMD(a, b) {
+    if (b <= a) return { months: 0, days: 0 };
+    var A = ymd(a), B = ymd(b);
+    var mo = (B.y - A.y) * 12 + (B.m - A.m);
+    if (B.d < A.d) mo--;
+    var t = A.m - 1 + mo, ty = A.y + Math.floor(t / 12), tm = ((t % 12) + 12) % 12 + 1;
+    var anchor = dn(ty, tm, Math.min(A.d, dim(ty, tm)));
+    return { months: mo, days: b - anchor };
+  }
+  // Tempo entre a e b (inclusive) em dias "previdenciários" (mês = 30, ano = 360)
+  function d360(a, b) { if (b < a) return 0; var r = diffMD(a, b + 1); return r.months * 30 + r.days; }
+  function addYears(n, k) { var o = ymd(n); return dn(o.y + k, o.m, Math.min(o.d, dim(o.y + k, o.m))); }
+
+  var REF = dn(2019, 11, 13); // EC 103/2019 em vigor
+  var PRI = { S: 3, B: 2, E: 1 }; // S = especial convertido (Brasil), B = Brasil comum, E = exterior com acordo
+
+  function buildSegs(list) {
+    var bs = [];
+    list.forEach(function (p) { bs.push(p.a, p.b + 1); });
+    bs.sort(function (x, y) { return x - y; });
+    var u = [];
+    bs.forEach(function (x) { if (!u.length || u[u.length - 1] !== x) u.push(x); });
+    var out = [];
+    for (var i = 0; i < u.length - 1; i++) {
+      var s = u[i], e = u[i + 1] - 1, best = null;
+      for (var j = 0; j < list.length; j++) {
+        var p = list[j];
+        if (p.a <= s && p.b >= s && (!best || PRI[p.cls] > PRI[best])) best = p.cls;
+      }
+      if (!best) continue;
+      var L = out[out.length - 1];
+      if (L && L.cls === best && L.b === s - 1) L.b = e; else out.push({ a: s, b: e, cls: best });
+    }
+    return out;
+  }
+  function pieces(per, incExt) {
+    var out = [];
+    per.forEach(function (p) {
+      if (p.local === 'BR') {
+        if (p.tipo === 'especial') {
+          if (p.a <= REF) out.push({ a: p.a, b: Math.min(p.b, REF), cls: 'S' });
+          if (p.b > REF) out.push({ a: Math.max(p.a, REF + 1), b: p.b, cls: 'B' });
+        } else out.push({ a: p.a, b: p.b, cls: 'B' });
+      } else if (p.local !== 'NA' && incExt) out.push({ a: p.a, b: p.b, cls: 'E' });
+    });
+    return out;
+  }
+
+  function calcular(inp) {
+    var F = inp.sexo === 'F', fat = F ? 1.2 : 1.4, hoje = inp.hoje, nasc = inp.nasc;
+    var baseY = F ? 30 : 35, base = baseY * 360, thrY = F ? 15 : 20;
+    var per = inp.periods.map(function (p) { return { a: p.a, b: Math.min(p.b, hoje), local: p.local, tipo: p.tipo }; })
+                         .filter(function (p) { return p.b >= p.a; });
+
+    // ---- Resumo (sempre mostra o exterior, mesmo se não somado)
+    var segAll = buildSegs(pieces(per, true));
+    var brC = 0, brR = 0, ex = 0, unionDays = 0;
+    segAll.forEach(function (s) {
+      var v = d360(s.a, s.b); unionDays += s.b - s.a + 1;
+      if (s.cls === 'E') ex += v; else { brR += v; brC += v * (s.cls === 'S' ? fat : 1); }
+    });
+    var indivDays = 0;
+    per.forEach(function (p) { if (p.local !== 'NA') indivDays += p.b - p.a + 1; });
+    var concomDays = Math.max(0, indivDays - unionDays);
+    var naSegs = buildSegs(per.filter(function (p) { return p.local === 'NA'; }).map(function (p) { return { a: p.a, b: p.b, cls: 'E' }; }));
+    var na = 0; naSegs.forEach(function (s) { na += d360(s.a, s.b); });
+
+    // ---- Simulação
+    var simBase = pieces(per, inp.ext);
+    var hasPre = per.some(function (p) { return p.local === 'BR' && p.a <= REF; });
+    var clsHoje = 'B';
+    buildSegs(simBase).forEach(function (s) { if (s.a <= hoje && s.b >= hoje && s.cls === 'E') clsHoje = 'E'; });
+    var end = Math.max(hoje + 1, Math.min(addYears(hoje, 70), addYears(nasc, 95)));
+    var simList = simBase.slice();
+    if (inp.proj) simList.push({ a: hoje + 1, b: end, cls: clsHoje });
+    var segs = buildSegs(simList);
+    segs.forEach(function (s) { s.f = s.cls === 'S' ? fat : 1; s.full = d360(s.a, s.b); });
+    function Tat(d) {
+      var c = 0, r = 0;
+      for (var i = 0; i < segs.length; i++) {
+        var s = segs[i]; if (s.a > d) break;
+        var v = s.b <= d ? s.full : d360(s.a, d); c += v * s.f; r += v;
+      }
+      return { c: c, r: r };
+    }
+    // idade em anos decimais; os dias nunca completam um mês (evita "fazer aniversário" um dia antes)
+    function idDec(d) { var r = diffMD(nasc, d); return r.months / 12 + r.days / 372; }
+    function pts(y) { var k = Math.max(0, y - 2019); return F ? Math.min(86 + k, 100) : Math.min(96 + k, 105); }
+    function idMin(y) { var k = Math.max(0, y - 2019); return F ? Math.min(56 + 0.5 * k, 62) : Math.min(61 + 0.5 * k, 65); }
+    function idIdade(y) { var k = Math.max(0, y - 2019); return F ? Math.min(60 + 0.5 * k, 62) : 65; }
+    function coef(c) { return 60 + 2 * Math.max(0, Math.floor((c + 1e-6) / 360) - thrY); }
+    var EPS = 1e-6;
+
+    var Thoje = Tat(hoje);
+    var TR = hasPre ? Tat(REF) : null;
+    var R = [];
+    if (hasPre) {
+      var ok50 = TR.c > (baseY - 2) * 360 + EPS;
+      var req50 = base + 0.5 * Math.max(0, base - TR.c);
+      var req100 = base + Math.max(0, base - TR.c);
+      var id100 = F ? 57 : 60;
+      R.push({ id: 'pontos', valor: 'coef', test: function (d, c, r, a, y) { return c >= base - EPS && a + c / 360 >= pts(y) - EPS; } });
+      R.push({ id: 'idadeprog', valor: 'coef', test: function (d, c, r, a, y) { return c >= base - EPS && a >= idMin(y) - EPS; } });
+      R.push({ id: 'ped50', valor: 'fator', aplica: ok50, exigido: req50, test: function (d, c) { return c >= req50 - EPS; } });
+      R.push({ id: 'ped100', valor: '100', exigido: req100, test: function (d, c, r, a) { return a >= id100 - EPS && c >= req100 - EPS; } });
+      R.push({ id: 'idade', valor: 'coef', test: function (d, c, r, a, y) { return a >= idIdade(y) - EPS && r >= 15 * 360 - EPS; } });
+    } else {
+      var idP = F ? 62 : 65;
+      R.push({ id: 'perm', valor: 'coef', test: function (d, c, r, a) { return a >= idP - EPS && r >= thrY * 360 - EPS; } });
+    }
+
+    // Varredura dia a dia, de 14/11/2019 até o horizonte
+    var pend = R.filter(function (x) { return x.aplica !== false; });
+    var i = 0, cumC = 0, cumR = 0;
+    for (var d = REF + 1; d <= end && pend.length; d++) {
+      while (i < segs.length && segs[i].b < d) { cumC += segs[i].full * segs[i].f; cumR += segs[i].full; i++; }
+      var c = cumC, r = cumR;
+      if (i < segs.length && segs[i].a <= d) { var v = d360(segs[i].a, d); c += v * segs[i].f; r += v; }
+      if (d < nasc) continue;
+      var a = idDec(d), y = ymd(d).y;
+      for (var k = pend.length - 1; k >= 0; k--) {
+        if (pend[k].test(d, c, r, a, y)) { pend[k].data = d; pend[k].tNa = c; pend.splice(k, 1); }
+      }
+    }
+
+    var melhor = null;
+    R.forEach(function (x) {
+      if (x.data == null) return;
+      x.passado = x.data <= hoje;
+      var cRef = x.passado ? Thoje.c : x.tNa;
+      x.coef = x.valor === 'coef' ? coef(cRef) : (x.valor === '100' ? 100 : null);
+      x.idadeNa = diffMD(nasc, x.passado ? hoje : x.data);
+      x.falta = x.passado ? null : diffMD(hoje, x.data);
+      if (!melhor || x.data < melhor.data) melhor = x;
+    });
+
+    var adq = null;
+    if (hasPre) {
+      var aR = idDec(REF);
+      adq = {
+        atc: TR.c >= base - EPS,
+        semFator: TR.c >= base - EPS && aR + TR.c / 360 >= (F ? 86 : 96) - EPS,
+        idade: aR >= (F ? 60 : 65) - EPS && TR.r >= 15 * 360 - EPS
+      };
+    }
+
+    var y0 = ymd(hoje).y;
+    return {
+      F: F, baseY: baseY, thrY: thrY, hasPre: hasPre, proj: inp.proj, ext: inp.ext,
+      resumo: { brRaw: brR, brConv: brC, acresc: brC - brR, ext: ex, na: na, concomDays: concomDays },
+      total: Thoje.c, totalRaw: Thoje.r, tReforma: TR, idadeHoje: diffMD(nasc, hoje),
+      adq: adq, regras: R, melhor: melhor,
+      ano: y0, ptsAno: pts(y0), idMinAno: idMin(y0), idIdadeAno: idIdade(y0)
+    };
+  }
+  return { calcular: calcular, dn: dn, ymd: ymd, dim: dim, diffMD: diffMD, d360: d360, REF: REF };
+})();
+/*ENGINE-END*/
+
+/* ===== INTERFACE ===== */
+(function () {
+  var CONFIG = {
+    whatsapp: '436704071939',          // número do WhatsApp (só dígitos, com DDI)
+    instagram: 'vanessa_marschallinger',
+    nome: 'Dra. Vanessa'
+  };
+  // Países com acordo previdenciário em vigor com o Brasil (bilaterais + Mercosul + Convenção Ibero-Americana).
+  // Fonte: gov.br/previdencia — Acordos Internacionais em Vigor (consulta em dez/2026). Atualize aqui se mudar.
+  var PAISES_ACORDO = ['Alemanha', 'Argentina', 'Áustria', 'Bélgica', 'Bolívia', 'Bulgária', 'Canadá', 'Chile',
+    'Coreia do Sul', 'El Salvador', 'Equador', 'Espanha', 'Estados Unidos', 'França', 'Grécia', 'Índia', 'Itália',
+    'Japão', 'Luxemburgo', 'Moçambique', 'Paraguai', 'Peru', 'Portugal', 'Quebec (Canadá)', 'República Tcheca',
+    'Suíça', 'Uruguai'];
+
+  var E = VVMCalcEngine;
+  var root = document.getElementById('vvm-calc');
+  if (!root) return;
+  function $(s) { return root.querySelector(s); }
+  var KEY = 'vvm-calc-tempo-v1';
+
+  function novoPeriodo() { return { desc: '', ini: '', fim: '', atual: false, local: 'BR', tipo: 'comum' }; }
+  var state = { sexo: '', nasc: '', periods: [novoPeriodo()], proj: true, ext: true };
+  try { var sv = JSON.parse(localStorage.getItem(KEY) || 'null'); if (sv && sv.periods && sv.periods.length) state = sv; } catch (e) {}
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function mask(v) { var d = v.replace(/\D/g, '').slice(0, 8); if (d.length > 4) return d.slice(0, 2) + '/' + d.slice(2, 4) + '/' + d.slice(4); if (d.length > 2) return d.slice(0, 2) + '/' + d.slice(2); return d; }
+  function parseBR(s) {
+    var m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(s || ''); if (!m) return null;
+    var d = +m[1], mo = +m[2], y = +m[3];
+    if (y < 1900 || y > 2100 || mo < 1 || mo > 12 || d < 1 || d > E.dim(y, mo)) return null;
+    return E.dn(y, mo, d);
+  }
+  function fmtD(n) { var o = E.ymd(n); return pad(o.d) + '/' + pad(o.m) + '/' + o.y; }
+  function pl(n, s, p) { return n + ' ' + (n === 1 ? s : p); }
+  function juntar(a) { return a.length > 1 ? a.slice(0, -1).join(', ') + ' e ' + a[a.length - 1] : a[0]; }
+  function fmtT(v) {
+    v = Math.floor(v + 1e-6); var y = Math.floor(v / 360), rem = v - y * 360, m = Math.floor(rem / 30), d = rem - m * 30, p = [];
+    if (y) p.push(pl(y, 'ano', 'anos')); if (m) p.push(pl(m, 'mês', 'meses')); if (d || !p.length) p.push(pl(d, 'dia', 'dias'));
+    return juntar(p);
+  }
+  function fmtIdade(md) { var y = Math.floor(md.months / 12), m = md.months % 12; return pl(y, 'ano', 'anos') + (m ? ' e ' + pl(m, 'mês', 'meses') : ''); }
+  function fmtAnosDec(x) { var y = Math.floor(x + 1e-9), m = Math.round((x - y) * 12); return y + ' anos' + (m ? ' e ' + pl(m, 'mês', 'meses') : ''); }
+  function fmtFalta(md) {
+    var y = Math.floor(md.months / 12), m = md.months % 12, p = [];
+    if (y) p.push(pl(y, 'ano', 'anos')); if (m) p.push(pl(m, 'mês', 'meses'));
+    if (!p.length) p.push(pl(Math.max(1, md.days), 'dia', 'dias'));
+    return juntar(p);
+  }
+  function hojeDN() { var t = new Date(); return E.dn(t.getFullYear(), t.getMonth() + 1, t.getDate()); }
+
+  /* ---- Formulário ---- */
+  function opcoesLocal(sel) {
+    var h = '<optgroup label="Brasil"><option value="BR"' + (sel === 'BR' ? ' selected' : '') + '>Brasil (INSS)</option></optgroup>';
+    h += '<optgroup label="Exterior — país com acordo">';
+    PAISES_ACORDO.forEach(function (p) { h += '<option value="' + esc(p) + '"' + (sel === p ? ' selected' : '') + '>' + esc(p) + '</option>'; });
+    h += '</optgroup><optgroup label="Exterior — sem acordo"><option value="NA"' + (sel === 'NA' ? ' selected' : '') + '>Outro país (sem acordo)</option></optgroup>';
+    return h;
+  }
+  function periodoHTML(p, i) {
+    var br = p.local === 'BR', naP = p.local === 'NA';
+    return '<div class="vc-period ' + (br ? '' : (naP ? 'na' : 'ext')) + '" data-i="' + i + '">' +
+      '<div class="vc-period-head"><span class="vc-period-n">Período ' + (i + 1) + (br ? '' : (naP ? ' · exterior sem acordo' : ' · ' + esc(p.local))) + '</span>' +
+      (state.periods.length > 1 ? '<button type="button" class="vc-del vc-noprint" data-act="del" aria-label="Remover período ' + (i + 1) + '">Remover</button>' : '') + '</div>' +
+      '<input type="text" class="vc-desc" data-f="desc" placeholder="Empresa ou atividade (opcional)" value="' + esc(p.desc) + '" aria-label="Empresa ou atividade do período ' + (i + 1) + '">' +
+      '<div class="vc-grid2">' +
+        '<div><label class="vc-lbl" for="vc-ini-' + i + '">Início</label><input type="text" id="vc-ini-' + i + '" class="vc-date" data-f="ini" inputmode="numeric" placeholder="dd/mm/aaaa" maxlength="10" value="' + esc(p.ini) + '"></div>' +
+        '<div><label class="vc-lbl" for="vc-fim-' + i + '">Fim</label><input type="text" id="vc-fim-' + i + '" class="vc-date" data-f="fim" inputmode="numeric" placeholder="' + (p.atual ? 'até hoje' : 'dd/mm/aaaa') + '" maxlength="10" value="' + (p.atual ? '' : esc(p.fim)) + '"' + (p.atual ? ' disabled' : '') + '>' +
+        '<label class="vc-check sm"><input type="checkbox" data-f="atual"' + (p.atual ? ' checked' : '') + '> Ainda contribuo (até hoje)</label></div>' +
+      '</div>' +
+      '<div class="vc-grid2 vc-row2">' +
+        '<div><label class="vc-lbl" for="vc-loc-' + i + '">Onde</label><select id="vc-loc-' + i + '" data-f="local">' + opcoesLocal(p.local) + '</select></div>' +
+        '<div' + (br ? '' : ' hidden') + '><label class="vc-lbl" for="vc-tipo-' + i + '">Tipo de atividade</label><select id="vc-tipo-' + i + '" data-f="tipo">' +
+          '<option value="comum"' + (p.tipo !== 'especial' ? ' selected' : '') + '>Comum</option>' +
+          '<option value="especial"' + (p.tipo === 'especial' ? ' selected' : '') + '>Especial (insalubre ou perigosa)</option></select></div>' +
+      '</div>' +
+      (br && p.tipo === 'especial' ? '<p class="vc-help">Exposição a agentes nocivos (ruído, produtos químicos, eletricidade etc.). O tempo até 13/11/2019 ganha acréscimo de 40% (homem) ou 20% (mulher). Depende de prova, como o PPP.</p>' : '') +
+      (naP ? '<p class="vc-pnote">O Brasil não tem acordo previdenciário com este país: o período não é somado ao INSS.</p>' : '') +
+      (!br && !naP ? '<p class="vc-pnote">Pelo acordo, este tempo pode ser somado ao do Brasil para cumprir os requisitos (totalização).</p>' : '') +
+    '</div>';
+  }
+  function renderPeriodos() {
+    $('#vc-periods').innerHTML = state.periods.map(periodoHTML).join('');
+  }
+  function renderTopo() {
+    [].forEach.call(root.querySelectorAll('#vc-sexo button'), function (b) { b.setAttribute('aria-checked', b.getAttribute('data-sexo') === state.sexo ? 'true' : 'false'); });
+    $('#vc-nasc').value = state.nasc || '';
+    $('#vc-proj').checked = !!state.proj;
+    $('#vc-ext').checked = !!state.ext;
+  }
+
+  $('#vc-sexo').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-sexo]'); if (!b) return;
+    state.sexo = b.getAttribute('data-sexo'); $('#vc-sexo').classList.remove('vc-bad'); renderTopo(); changed();
+  });
+  $('#vc-nasc').addEventListener('input', function (e) { e.target.value = mask(e.target.value); state.nasc = e.target.value; e.target.classList.remove('vc-bad'); changed(); });
+  $('#vc-proj').addEventListener('change', function (e) { state.proj = e.target.checked; changed(); });
+  $('#vc-ext').addEventListener('change', function (e) { state.ext = e.target.checked; changed(); });
+  $('#vc-add').addEventListener('click', function () {
+    state.periods.push(novoPeriodo()); renderPeriodos(); changed();
+    var ins = root.querySelectorAll('.vc-period'); var last = ins[ins.length - 1];
+    if (last) { var f = last.querySelector('[data-f="ini"]'); if (f) f.focus(); }
+  });
+  $('#vc-periods').addEventListener('input', function (e) {
+    var t = e.target, box = t.closest('.vc-period'); if (!box) return;
+    var i = +box.getAttribute('data-i'), f = t.getAttribute('data-f'); if (!f) return;
+    if (t.classList.contains('vc-date')) t.value = mask(t.value);
+    if (f === 'desc' || f === 'ini' || f === 'fim') { state.periods[i][f] = t.value; t.classList.remove('vc-bad'); changed(); }
+  });
+  $('#vc-periods').addEventListener('change', function (e) {
+    var t = e.target, box = t.closest('.vc-period'); if (!box) return;
+    var i = +box.getAttribute('data-i'), f = t.getAttribute('data-f');
+    if (f === 'atual') { state.periods[i].atual = t.checked; renderPeriodos(); changed(); }
+    else if (f === 'local' || f === 'tipo') { state.periods[i][f] = t.value; renderPeriodos(); changed(); }
+  });
+  $('#vc-periods').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-act="del"]'); if (!b) return;
+    var i = +b.closest('.vc-period').getAttribute('data-i');
+    state.periods.splice(i, 1); if (!state.periods.length) state.periods.push(novoPeriodo());
+    renderPeriodos(); changed();
+  });
+  $('#vc-clear').addEventListener('click', function () {
+    state = { sexo: '', nasc: '', periods: [novoPeriodo()], proj: true, ext: true };
+    calculado = false; $('#vc-res').hidden = true; $('#vc-errs').hidden = true;
+    renderTopo(); renderPeriodos(); save();
+  });
+  $('#vc-calc').addEventListener('click', function () { calcular(true); });
+
+  var calculado = false, timer = null;
+  function changed() {
+    save();
+    if (!calculado) return;
+    clearTimeout(timer);
+    timer = setTimeout(function () { calcular(false); }, 450);
+  }
+
+  /* ---- Validação ---- */
+  function validar(mostrar) {
+    var errs = [], hoje = hojeDN(), aviso = [];
+    var nasc = parseBR(state.nasc);
+    if (!state.sexo) { errs.push('Escolha o sexo.'); if (mostrar) $('#vc-sexo').classList.add('vc-bad'); }
+    if (!nasc) { errs.push('Informe a data de nascimento completa (dd/mm/aaaa).'); if (mostrar) $('#vc-nasc').classList.add('vc-bad'); }
+    else if (nasc >= hoje) { errs.push('A data de nascimento precisa ser anterior a hoje.'); if (mostrar) $('#vc-nasc').classList.add('vc-bad'); }
+    var periods = [], boxes = root.querySelectorAll('.vc-period');
+    state.periods.forEach(function (p, i) {
+      var vazio = !p.ini && !p.fim && !p.atual; if (vazio) return;
+      var box = boxes[i], n = 'Período ' + (i + 1) + ': ';
+      var a = parseBR(p.ini), b = p.atual ? hoje : parseBR(p.fim), ok = true;
+      function bad(f, msg) { errs.push(n + msg); ok = false; if (mostrar && box) { var el = box.querySelector('[data-f="' + f + '"]'); if (el) el.classList.add('vc-bad'); } }
+      if (!a) bad('ini', 'informe a data de início (dd/mm/aaaa).');
+      if (!b) bad('fim', 'informe a data de fim ou marque “Ainda contribuo”.');
+      if (!ok) return;
+      if (a > hoje) return bad('ini', 'o início não pode ser uma data futura.');
+      if (b < a) return bad('fim', 'o fim é anterior ao início.');
+      if (nasc && a < nasc) return bad('ini', 'o início é anterior ao nascimento.');
+      if (b > hoje) { b = hoje; aviso.push(n + 'datas futuras foram consideradas só até hoje.'); }
+      periods.push({ a: a, b: b, local: p.local, tipo: p.tipo, desc: p.desc });
+    });
+    if (!periods.length && !errs.length) errs.push('Informe pelo menos um período de contribuição.');
+    return { errs: errs, aviso: aviso, inp: { sexo: state.sexo, nasc: nasc, periods: periods, proj: !!state.proj, ext: !!state.ext, hoje: hoje } };
+  }
+
+  function calcular(rolar) {
+    var v = validar(rolar), box = $('#vc-errs'), res = $('#vc-res');
+    if (v.errs.length) {
+      if (rolar) { box.innerHTML = '<ul>' + v.errs.map(function (e) { return '<li>' + esc(e) + '</li>'; }).join('') + '</ul>'; box.hidden = false; }
+      if (calculado) res.classList.add('stale');
+      return;
+    }
+    box.hidden = true;
+    var r = E.calcular(v.inp);
+    res.innerHTML = renderResultado(r, v);
+    res.hidden = false; res.classList.remove('stale');
+    calculado = true;
+    var pr = res.querySelector('[data-act="print"]'); if (pr) pr.addEventListener('click', function () { window.print(); });
+    if (rolar && res.scrollIntoView) res.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  /* ---- Resultado ---- */
+  var IC = {
+    alerta: '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v6.2" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="8" cy="12.6" r="1.3" fill="#fff"/></svg>',
+    lupa: '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="7.5" cy="7.5" r="5" fill="none" stroke="#6E5612" stroke-width="1.8"/><path d="M11.3 11.3L16 16" stroke="#6E5612" stroke-width="1.8" stroke-linecap="round"/></svg>',
+    caminhos: '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 17V9M9 9L3.5 3.5M9 9l5.5-5.5M3 7V3h4M15 7V3h-4" fill="none" stroke="#6E5612" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    doc: '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 1.5h6.5L14 5v11.5H4z" fill="none" stroke="#6E5612" stroke-width="1.6" stroke-linejoin="round"/><path d="M6.5 9h5M6.5 12h5" stroke="#6E5612" stroke-width="1.6" stroke-linecap="round"/></svg>'
+  };
+  function item(icone, titulo, texto, meu) {
+    return '<li' + (meu ? ' class="me"' : '') + '><span class="vc-ic">' + icone + '</span><div><b>' + titulo +
+      (meu ? '<span class="vc-tag">No seu caso</span>' : '') + '</b>' + texto + '</div></li>';
+  }
+  function renderResultado(r, v) {
+    var s = r.resumo, h = '', m = r.melhor;
+    var paisesExt = [], temNA = false;
+    v.inp.periods.forEach(function (p) { if (p.local === 'NA') temNA = true; else if (p.local !== 'BR' && paisesExt.indexOf(p.local) < 0) paisesExt.push(p.local); });
+    var tempoHoje = fmtT(r.total);
+
+    // 1. Previsão
+    h += '<div class="vc-prev"><p class="vc-kicker">Previsão da sua aposentadoria</p>';
+    if (m && !m.passado) {
+      h += '<p class="vc-date-big">' + fmtD(m.data) + '</p><span class="vc-est">Estimativa inicial</span>' +
+        '<p class="vc-prev-sub">Faltam <b>' + fmtFalta(m.falta) + '</b>. Nessa data você terá <b>' + fmtIdade(m.idadeNa) + '</b>.</p>';
+    } else if (m && m.passado) {
+      h += '<p class="vc-text-big">Você já pode se aposentar</p><span class="vc-est">Estimativa inicial</span>' +
+        '<p class="vc-prev-sub">Pela simulação, você cumpre os requisitos desde <b>' + fmtD(m.data) + '</b>.</p>';
+    } else {
+      h += '<p class="vc-text-big">Sem data prevista</p>' +
+        '<p class="vc-prev-sub">' + (r.proj ? 'Com os dados informados, a simulação não encontrou uma data.' :
+          'Sem novas contribuições, o tempo informado ainda não basta. Marque “continuo contribuindo” para ver uma previsão.') + '</p>';
+    }
+    h += '<p class="vc-prev-meta">Seu tempo de contribuição até hoje: <b>' + tempoHoje + '</b>' +
+      (s.ext > 0 && r.ext ? ', incluindo o tempo no exterior' : '') + '.' +
+      (r.proj && !(m && m.passado) ? '<br>A previsão considera que você continua contribuindo a partir de hoje.' : '') + '</p></div>';
+
+    // 2. Por que planejar
+    var li = '';
+    if (r.adq && (r.adq.atc || r.adq.idade))
+      li += item(IC.alerta, 'Possível direito adquirido', 'Em 13/11/2019 você já tinha os requisitos para se aposentar pelas regras anteriores à Reforma, que costumam ser mais vantajosas.', true);
+    if (m && m.passado)
+      li += item(IC.alerta, 'Já pode, mas quando e como pedir?', 'O momento do pedido e a regra escolhida mudam o valor do benefício para sempre. Antes de pedir, vale comparar.', true);
+    if (s.acresc >= 1)
+      li += item(IC.alerta, 'Atividade especial', 'O acréscimo depende de prova, como o PPP e os laudos, e precisa ser bem comprovado para o INSS reconhecer.', true);
+    if (s.ext > 0)
+      li += item(IC.alerta, 'Tempo no exterior', 'Você informou trabalho em: ' + esc(juntar(paisesExt)) + '. Pelo acordo internacional, esse tempo ajuda a cumprir os requisitos, e você pode receber uma parte de cada país. O pedido tem regras e formulários próprios.', true);
+    if (temNA)
+      li += item(IC.alerta, 'País sem acordo', 'Esse tempo não é somado ao INSS. Existem estratégias para não ficar sem proteção, como contribuir para o INSS como facultativo.', true);
+    if (s.concomDays > 0)
+      li += item(IC.alerta, 'Atividades ao mesmo tempo', 'O tempo conta uma vez só, mas os salários podem ser somados no cálculo do valor.', true);
+    li += item(IC.lupa, 'Períodos ocultos', 'Trabalho rural, serviço militar, aluno-aprendiz, emprego sem registro e vínculos incompletos no CNIS muitas vezes ficam fora da conta e podem antecipar a sua aposentadoria.');
+    li += item(IC.caminhos, 'O INSS tem várias regras', 'São várias regras de aposentadoria, com exigências e valores diferentes. A mais rápida nem sempre é a que paga mais.');
+    li += item(IC.doc, 'Contribuições com pendência', 'Pagamentos abaixo do mínimo, em atraso ou com pendências no CNIS podem não contar até serem corrigidos.');
+    var tituloAlerta = (m && m.passado) ? 'Antes de pedir, vale planejar' : (m ? 'Essa data ainda pode mudar' : 'Ainda pode haver um caminho');
+    h += '<div class="vc-alert"><h4>' + tituloAlerta + '</h4>' +
+      '<p>A calculadora usa só as datas que você informou. Na análise completa, detalhes como estes costumam mudar a data e o valor da aposentadoria:</p>' +
+      '<ul class="vc-list">' + li + '</ul></div>';
+
+    // 3. Chamada para o planejamento
+    var linhaPrev = m ? (m.passado ? '• Pela simulação, já cumpro os requisitos para me aposentar' : '• Previsão de aposentadoria: ' + fmtD(m.data)) : '• A simulação não encontrou uma data de aposentadoria';
+    var msgWA = 'Olá, ' + CONFIG.nome + '! Fiz a simulação na calculadora do seu site.\n' + linhaPrev + '\n' +
+      '• Tempo de contribuição: ' + tempoHoje + '\n' +
+      (paisesExt.length ? '• Períodos no exterior: ' + paisesExt.join(', ') + '\n' : '') +
+      (temNA ? '• Tenho período em país sem acordo\n' : '') +
+      'Quero fazer meu planejamento previdenciário.';
+    h += '<div class="vc-cta"><p class="vc-eyebrow">Planejamento previdenciário</p>' +
+      '<h4 style="margin-top:8px">Descubra a data certa e o caminho mais vantajoso para a sua aposentadoria</h4>' +
+      '<p>No planejamento, a ' + CONFIG.nome + ' analisa o seu CNIS e os seus documentos, procura os períodos que faltam, compara todas as regras e mostra quando e como se aposentar da melhor forma, no Brasil e no exterior.</p>' +
+      '<div class="vc-cta-btns"><a class="vc-wa" href="https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(msgWA) + '" target="_blank" rel="noopener">' +
+      '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#1E1A0C" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>' +
+      'Quero meu planejamento</a>' +
+      '<button type="button" class="vc-sec" data-act="print">Salvar resultado em PDF</button></div></div>';
+
+    h += '<p class="vc-fine">Simulação informativa, com base na Emenda Constitucional 103/2019 e nos dados informados. Não substitui a análise do CNIS e não garante a concessão do benefício. Não inclui aposentadoria especial nem as regras de professor, de pessoa com deficiência e de servidor público.' +
+      (v.aviso.length ? ' ' + esc(v.aviso.join(' ')) : '') + '</p>';
+    return h;
+  }
+
+  renderTopo();
+  renderPeriodos();
+})();
+</script>
+<!-- ============ FIM DA CALCULADORA ============ -->
+
+</body>
+</html>
